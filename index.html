@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>TOKO KHAIRUL ANWAR NASUTION - KARBIN PAY</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0f4c81;
+      --navy-dark: #0a3660;
+      --orange: #f97316;
+      --orange-hover: #ea6c10;
+      --gray-text: #6b7280;
+      --bg: #f0f4f8;
+      --card-bg: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: #374151;
+      margin: 0;
+    }
+
+    /* Scrollbar hide */
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Topbar */
+    .topbar {
+      background: var(--navy-dark);
+      color: white;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar a { color: #d1dff0; text-decoration: none; transition: color 0.2s; }
+    .topbar a:hover { color: white; }
+
+    /* Navbar */
+    nav {
+      background: var(--navy);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .brand-text { line-height: 1.1; }
+    .brand-text .sub { color: #a3b8cc; font-size: 10px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+    .brand-text .main { color: var(--orange); font-size: 13px; font-weight: 800; }
+
+    /* Search */
+    .search-wrap {
+      flex: 1;
+      max-width: 520px;
+      position: relative;
+    }
+    .search-wrap input {
+      width: 100%;
+      border-radius: 50px;
+      border: none;
+      padding: 10px 44px 10px 18px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #374151;
+      outline: none;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+      transition: box-shadow 0.2s;
+    }
+    .search-wrap input:focus { box-shadow: 0 0 0 3px rgba(249,115,22,0.3); }
+    .search-wrap input::placeholder { color: #9ca3af; }
+    .search-wrap button {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--orange);
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0;
+    }
+
+    /* Nav actions */
+    .nav-actions { display: flex; gap: 10px; flex-shrink: 0; align-items: center; }
+
+    .btn-login {
+      background: var(--orange);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 9px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-login:hover { background: var(--orange-hover); transform: translateY(-1px); }
+    .btn-login:active { transform: translateY(0); }
+
+    .btn-register {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.6);
+      border-radius: 50px;
+      padding: 8px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-register:hover { background: white; color: var(--navy); border-color: white; }
+
+    /* Cart icon */
+    .cart-btn {
+      background: rgba(255,255,255,0.12);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      font-size: 16px;
+      transition: background 0.2s;
+    }
+    .cart-btn:hover { background: rgba(255,255,255,0.22); }
+    .cart-badge {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      background: var(--orange);
+      color: white;
+      font-size: 9px;
+      font-weight: 700;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Banner */
+    .banner-wrap {
+      position: relative;
+      overflow: hidden;
+      max-height: 220px;
+    }
+    .banner-wrap img { width: 100%; object-fit: cover; display: block; }
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(15,76,129,0.55) 0%, transparent 60%);
+    }
+    .banner-content {
+      position: absolute;
+      top: 50%;
+      left: 40px;
+      transform: translateY(-50%);
+      color: white;
+    }
+    .banner-content h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      line-height: 1.2;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.3);
+    }
+    .banner-content p {
+      font-size: 12px;
+      margin: 0 0 14px;
+      opacity: 0.88;
+    }
+    .banner-cta {
+      display: inline-block;
+      background: var(--orange);
+      color: white;
+      border-radius: 50px;
+      padding: 8px 22px;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .banner-cta:hover { background: var(--orange-hover); transform: translateY(-1px); }
+
+    .banner-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--orange);
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 50px;
+      padding: 5px 18px;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(249,115,22,0.4);
+    }
+    .banner-socials {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      display: flex;
+      gap: 10px;
+      color: white;
+    }
+    .banner-socials a {
+      color: white;
+      font-size: 14px;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+    .banner-socials a:hover { opacity: 1; }
+
+    /* Section wrapper */
+    .section-wrap { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+
+    /* Categories */
+    .categories-section {
+      background: white;
+      border-radius: 16px;
+      margin: 20px 16px;
+      padding: 16px 20px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+    }
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #374151;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title::before {
+      content: '';
+      display: block;
+      width: 4px;
+      height: 16px;
+      background: var(--orange);
+      border-radius: 4px;
+    }
+
+    .categories-list {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      list-style: none;
+      margin: 0;
+      padding-left: 0;
+    }
+    .cat-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1.5px solid transparent;
+      border-radius: 14px;
+      padding: 10px 8px;
+      width: 80px;
+      min-width: 80px;
+      font-size: 10px;
+      font-weight: 600;
+      color: #4b5563;
+      cursor: pointer;
+      text-align: center;
+      line-height: 1.2;
+      transition: all 0.18s;
+      font-family: inherit;
+    }
+    .cat-btn:hover {
+      border-color: var(--orange);
+      background: #fff5ed;
+      color: var(--orange);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(249,115,22,0.12);
+    }
+    .cat-btn img { width: 32px; height: 32px; object-fit: contain; }
+
+    /* Products section */
+    .products-section { margin: 0 16px 24px; }
+
+    .products-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .see-all {
+      color: var(--orange);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: gap 0.2s;
+    }
+    .see-all:hover { gap: 7px; }
+
+    /* Product grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 14px;
+    }
+
+    /* Product card */
+    .product-card {
+      background: white;
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s, box-shadow 0.18s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8fafc;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.25s;
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.06); }
+
+    .wishlist-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: white;
+      border: none;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+      font-size: 12px;
+      color: #d1d5db;
+      transition: color 0.2s, transform 0.15s;
+    }
+    .wishlist-btn:hover { color: #ef4444; transform: scale(1.1); }
+
+    .product-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1f2937;
+      margin: 0 0 4px;
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .product-seller {
+      font-size: 10px;
+      color: #9ca3af;
+      margin: 0 0 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .product-price {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--orange);
+      margin: 0 0 2px;
+    }
+    .product-dpp {
+      font-size: 9px;
+      color: #b0b8c1;
+      margin: 0 0 8px;
+    }
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+    .sold-badge {
+      font-size: 9px;
+      color: #9ca3af;
+      background: #f3f4f6;
+      border-radius: 20px;
+      padding: 2px 7px;
+    }
+    .add-cart-btn {
+      background: var(--orange);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.18s, transform 0.1s;
+    }
+    .add-cart-btn:hover { background: var(--orange-hover); transform: scale(1.08); }
+
+    /* No-price card style */
+    .product-card.no-price .product-name { font-size: 12px; color: #374151; }
+
+    /* Footer info bar */
+    .info-bar {
+      background: var(--navy);
+      color: white;
+      padding: 20px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .info-item i {
+      color: var(--orange);
+      font-size: 22px;
+    }
+    .info-item strong { display: block; font-size: 13px; font-weight: 700; }
+    .info-item span { opacity: 0.75; }
+
+    /* Footer */
+    footer {
+      background: var(--navy-dark);
+      color: #a3b8cc;
+      text-align: center;
+      padding: 16px;
+      font-size: 11px;
+    }
+    footer a { color: var(--orange); text-decoration: none; }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .nav-actions .btn-register { display: none; }
+      .banner-content h1 { font-size: 16px; }
+      .banner-content { left: 16px; }
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .info-bar { gap: 20px; }
+    }
+
+    /* ── PRODUCT DETAIL PAGE ── */
+    #product-page {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--bg);
+      overflow-y: auto;
+      animation: slideUp 0.28s cubic-bezier(.22,.68,0,1.2);
+    }
+    #product-page.active { display: block; }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Detail topbar */
+    .detail-topbar {
+      background: var(--navy);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+    .back-btn {
+      background: rgba(255,255,255,0.14);
+      border: none;
+      color: white;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      transition: background 0.18s;
+      flex-shrink: 0;
+    }
+    .back-btn:hover { background: rgba(255,255,255,0.26); }
+    .detail-topbar-title {
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .detail-share-btn {
+      background: rgba(255,255,255,0.14);
+      border: none;
+      color: white;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.18s;
+    }
+    .detail-share-btn:hover { background: rgba(255,255,255,0.26); }
+
+    /* Detail content */
+    .detail-body { max-width: 820px; margin: 0 auto; padding: 20px 16px 40px; }
+
+    /* Image gallery */
+    .detail-gallery {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      margin-bottom: 16px;
+      position: relative;
+    }
+    .gallery-main {
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8fafc;
+      padding: 20px;
+    }
+    .gallery-main img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      transition: transform 0.3s;
+    }
+    .gallery-main img:hover { transform: scale(1.04); }
+    .gallery-wishlist {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: white;
+      border: none;
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.14);
+      font-size: 15px;
+      color: #d1d5db;
+      transition: color 0.2s, transform 0.15s;
+    }
+    .gallery-wishlist:hover { color: #ef4444; transform: scale(1.1); }
+    .gallery-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--orange);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 6px;
+      padding: 3px 9px;
+    }
+
+    /* Info card */
+    .detail-info-card {
+      background: white;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      margin-bottom: 14px;
+    }
+    .detail-product-name {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1f2937;
+      margin: 0 0 8px;
+      line-height: 1.3;
+    }
+    .detail-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .detail-price {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--orange);
+    }
+    .detail-dpp {
+      font-size: 11px;
+      color: #9ca3af;
+    }
+    .detail-meta {
+      display: flex;
+      gap: 16px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .detail-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: #6b7280;
+    }
+    .detail-meta-item i { color: var(--orange); font-size: 12px; }
+
+    /* Seller card */
+    .detail-seller-card {
+      background: white;
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .seller-info { display: flex; align-items: center; gap: 12px; }
+    .seller-avatar {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, var(--navy) 0%, #1a6db5 100%);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: white;
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .seller-name { font-size: 13px; font-weight: 700; color: #1f2937; }
+    .seller-loc { font-size: 11px; color: #9ca3af; display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+    .seller-loc i { color: var(--orange); font-size: 10px; }
+    .visit-store-btn {
+      background: var(--navy);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s;
+    }
+    .visit-store-btn:hover { background: var(--navy-dark); }
+
+    /* Description card */
+    .detail-desc-card {
+      background: white;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      margin-bottom: 14px;
+    }
+    .detail-desc-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #374151;
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .detail-desc-title::before {
+      content: '';
+      display: block;
+      width: 4px; height: 15px;
+      background: var(--orange);
+      border-radius: 4px;
+    }
+    .detail-desc-text {
+      font-size: 12px;
+      color: #6b7280;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* Spec table */
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 4px; }
+    .spec-table tr:nth-child(odd) td { background: #f8fafc; }
+    .spec-table td { padding: 8px 10px; color: #374151; border-radius: 4px; }
+    .spec-table td:first-child { color: #9ca3af; width: 40%; font-weight: 600; }
+
+    /* Buy bar */
+    .detail-buy-bar {
+      position: sticky;
+      bottom: 0;
+      background: white;
+      border-top: 1px solid #f0f0f0;
+      padding: 14px 18px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+    }
+    .qty-control {
+      display: flex;
+      align-items: center;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .qty-btn {
+      background: #f8fafc;
+      border: none;
+      width: 34px; height: 38px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 700;
+      color: #374151;
+      transition: background 0.15s;
+    }
+    .qty-btn:hover { background: #f0f0f0; }
+    .qty-value {
+      width: 36px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1f2937;
+      border: none;
+      outline: none;
+      background: white;
+    }
+    .btn-add-to-cart {
+      flex: 1;
+      background: var(--orange);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s, transform 0.1s;
+    }
+    .btn-add-to-cart:hover { background: var(--orange-hover); transform: translateY(-1px); }
+    .btn-add-to-cart:active { transform: translateY(0); }
+    .btn-buy-now {
+      flex: 1;
+      background: var(--navy);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.18s, transform 0.1s;
+    }
+    .btn-buy-now:hover { background: var(--navy-dark); transform: translateY(-1px); }
+
+    /* Toast notification */
+    #toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1f2937;
+      color: white;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 22px;
+      border-radius: 50px;
+      opacity: 0;
+      transition: opacity 0.25s, transform 0.25s;
+      z-index: 999;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .gallery-main { height: 200px; }
+      .detail-price { font-size: 18px; }
+      .detail-product-name { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <span>🏠 Beranda</span>
+  <div style="display:flex; gap:20px;">
+    <a href="#">Customer Service</a>
+    <a href="#">Panduan</a>
+    <a href="#">FAQ</a>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav>
+  <a class="brand" href="#">
+    <img alt="KARBIN PAY logo" class="brand-logo" src="https://storage.googleapis.com/a1aa/image/5462c55b-16f7-4cd1-5f64-10e12958cd61.jpg"/>
+    <div class="brand-text">
+      <div class="sub">KARBIN PAY</div>
+      <div class="main">TOKO KHAIRUL ANWAR</div>
+    </div>
+  </a>
+
+  <form class="search-wrap" role="search" aria-label="Pencarian produk">
+    <input type="search" placeholder="Cari Produk, Jasa atau toko disini.."/>
+    <button type="submit" aria-label="Cari"><i class="fas fa-search"></i></button>
+  </form>
+
+  <div class="nav-actions">
+    <button class="cart-btn" aria-label="Keranjang belanja">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-badge">0</span>
+    </button>
+    <button class="btn-login">Masuk</button>
+    <button class="btn-register">Daftar Jadi Penjual</button>
+  </div>
+</nav>
+
+<!-- Banner -->
+<div class="banner-wrap">
+  <img alt="Banner fitur tanda tangan elektronik dengan QR Code dan gambar ponsel di sisi kanan" src="https://storage.googleapis.com/a1aa/image/61272569-cc7d-42b1-442f-5b95f71ee523.jpg" style="width:100%; max-height:220px; object-fit:cover; display:block;"/>
+  <div class="banner-overlay"></div>
+  <div class="banner-content">
+    <h1>Tanda Tangan<br>Elektronik Resmi</h1>
+    <p>Tersedia dalam bentuk QR-Code atau Tulisan</p>
+    <a href="#" class="banner-cta">Pelajari Lebih Lanjut</a>
+  </div>
+  <div class="banner-badge">✦ Tersedia dalam bentuk QR-Code atau Tulisan</div>
+  <div class="banner-socials">
+    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+  </div>
+</div>
+
+<!-- Categories -->
+<section class="categories-section">
+  <h2 class="section-title">Kategori</h2>
+  <ul class="categories-list scrollbar-hide" role="list">
+    <li>
+      <button class="cat-btn" aria-label="Alat Peraga Sekolah">
+        <img src="https://storage.googleapis.com/a1aa/image/6960d8cb-1b3b-4dff-fe0a-2d0f8bcecec1.jpg" alt=""/>
+        Alat Peraga Sekolah
+      </button>
+    </li>
+    <li>
+      <button class="cat-btn" aria-label="Alat Tulis Kantor">
+        <img src="https://storage.googleapis.com/a1aa/image/c76b7528-2c9b-4663-f1c3-7a019b89e387.jpg" alt=""/>
+        Alat Tulis Kantor
+      </button>
+    </li>
+    <li>
+      <button class="cat-btn" aria-label="Aplikasi Pembelajaran Digital">
+        <img src="https://storage.googleapis.com/a1aa/image/20855bf7-48c4-409f-5c3f-d385e1238b65.jpg" alt=""/>
+        Aplikasi Digital
+      </button>
+    </li>
+    <li>
+      <button class="cat-btn" aria-label="Dapur">
+        <img src="https://storage.googleapis.com/a1aa/image/9461c511-a915-425f-2e62-884a280b2799.jpg" alt=""/>
+        Dapur
+      </button>
+    </li>
+    <li>
+      <button class="cat-btn" aria-label="Elektronik">
+        <img src="https://storage.googleapis.com/a1aa/image/b939bb72-a2bb-4488-937e-711996cd28e5.jpg" alt=""/>
+        Elektronik
+      </button>
+    </li>
+    <li>
+      <button class="cat-btn" aria-label="Film & Musik">
+        <img src="https://storage.googleapis.com/a1aa/image/363c9a21-ad68-4862-d194-db3b477589c1.jpg" alt=""/>
+        Film &amp; Musik
+      </button>
+    </li>
+    <li>
+      <button class="cat-btn" aria-label="Handphone & Tablet">
+        <img src="https://storage.googleapis.com/a1aa/image/08011bd9-5aa1-4f0c-1fba-c09e3d138fe9.jpg" alt=""/>
+        Handphone &amp; Tablet
+      </button>
+    </li>
+    <li>
+      <button class="cat-btn" aria-label="Komputer & Laptop">
+        <img src="https://storage.googleapis.com/a1aa/image/f80b0ba1-e829-44f2-591c-f8a9d5b26928.jpg" alt=""/>
+        Komputer &amp; Laptop
+      </button>
+    </li>
+    <li>
+      <button class="cat-btn" aria-label="Kamera">
+        <img src="https://storage.googleapis.com/a1aa/image/971b3ddc-72c3-48d6-4789-6e9d162c2a1b.jpg" alt=""/>
+        Kamera
+      </button>
+    </li>
+    <li>
+      <button class="cat-btn" aria-label="Kesehatan">
+        <img src="https://storage.googleapis.com/a1aa/image/1adf9fff-c0b6-4178-0d5e-c58261267f66.jpg" alt=""/>
+        Kesehatan
+      </button>
+    </li>
+    <li>
+      <button class="cat-btn" aria-label="Lihat Semua">
+        <img src="https://storage.googleapis.com/a1aa/image/c14cc253-5f64-4c9a-495d-b0cfc536d40b.jpg" alt=""/>
+        Lihat Semua
+      </button>
+    </li>
+  </ul>
+</section>
+
+<!-- Products -->
+<section class="products-section">
+  <div class="products-header">
+    <h3 class="section-title" style="margin:0;">Produk Terbaru</h3>
+    <a class="see-all" href="#">Lihat semua <i class="fas fa-chevron-right" style="font-size:10px;"></i></a>
+  </div>
+
+  <div class="product-grid">
+
+    <!-- Product 1: Sekrup -->
+    <article class="product-card" aria-label="Produk Sekrup">
+      <div class="product-img-wrap">
+        <img src="https://storage.googleapis.com/a1aa/image/c522844b-3b42-4640-62b7-c97db6ba52a9.jpg" alt="Sekrup hitam"/>
+        <button class="wishlist-btn" aria-label="Tambah ke wishlist"><i class="fas fa-heart"></i></button>
+      </div>
+      <h4 class="product-name">Sekrup</h4>
+      <p class="product-seller">CV ASREZA NUSANTARA JAYA – Kota Medan</p>
+      <p class="product-price">Rp 46.400</p>
+      <p class="product-dpp">*Termasuk Pajak DPP: Rp 41.801</p>
+      <div class="product-footer">
+        <span class="sold-badge">0 Terjual</span>
+        <button class="add-cart-btn" aria-label="Tambah ke keranjang"><i class="fas fa-plus"></i></button>
+      </div>
+    </article>
+
+    <!-- Product 2: rel MCB -->
+    <article class="product-card" aria-label="Produk rel MCB">
+      <div class="product-img-wrap">
+        <img src="https://storage.googleapis.com/a1aa/image/eb3c41e0-2449-47a0-a447-e65d7770d52e.jpg" alt="Rel MCB logam"/>
+        <button class="wishlist-btn" aria-label="Tambah ke wishlist"><i class="fas fa-heart"></i></button>
+      </div>
+      <h4 class="product-name">Rel MCB</h4>
+      <p class="product-seller">CV ASREZA NUSANTARA JAYA – Kota Medan</p>
+      <p class="product-price">Rp 58.000</p>
+      <p class="product-dpp">*Termasuk Pajak DPP: Rp 52.252</p>
+      <div class="product-footer">
+        <span class="sold-badge">0 Terjual</span>
+        <button class="add-cart-btn" aria-label="Tambah ke keranjang"><i class="fas fa-plus"></i></button>
+      </div>
+    </article>
+
+    <!-- Product 3: Kertas HVS -->
+    <article class="product-card" aria-label="Produk Kertas HVS 80 Gram">
+      <div class="product-img-wrap">
+        <img src="https://storage.googleapis.com/a1aa/image/5f2ef62a-bc21-46f0-2ad7-67202b56207d.jpg" alt="Kertas HVS 80 gram Sidu"/>
+        <button class="wishlist-btn" aria-label="Tambah ke wishlist"><i class="fas fa-heart"></i></button>
+      </div>
+      <h4 class="product-name">Kertas HVS 80 Gram</h4>
+      <p class="product-seller">PT SUKSES ABADI NUSANTARA – Jakarta Timur</p>
+      <p class="product-price">Rp 65.000</p>
+      <p class="product-dpp">*Termasuk Pajak DPP: Rp 58.558</p>
+      <div class="product-footer">
+        <span class="sold-badge">0 Terjual</span>
+        <button class="add-cart-btn" aria-label="Tambah ke keranjang"><i class="fas fa-plus"></i></button>
+      </div>
+    </article>
+
+    <!-- Product 4: Lemari Arsip -->
+    <article class="product-card" aria-label="Produk Lemari Arsip">
+      <div class="product-img-wrap">
+        <img src="https://storage.googleapis.com/a1aa/image/0cb6c90e-bb23-467a-822b-bbc84f2a809a.jpg" alt="Lemari arsip kantor"/>
+        <button class="wishlist-btn" aria-label="Tambah ke wishlist"><i class="fas fa-heart"></i></button>
+      </div>
+      <h4 class="product-name">Lemari Arsip</h4>
+      <p class="product-seller">CV AMANAH SEJAHTERA BERSAMA – Kota Pontianak</p>
+      <p class="product-price">Rp 2.760.000</p>
+      <p class="product-dpp">*Termasuk Pajak DPP: Rp 2.486.486</p>
+      <div class="product-footer">
+        <span class="sold-badge">0 Terjual</span>
+        <button class="add-cart-btn" aria-label="Tambah ke keranjang"><i class="fas fa-plus"></i></button>
+      </div>
+    </article>
+
+    <!-- Product 5: Stopping -->
+    <article class="product-card" aria-label="Produk Stopping">
+      <div class="product-img-wrap">
+        <img src="https://storage.googleapis.com/a1aa/image/91cd96be-2d69-46b0-7393-fd8570016266.jpg" alt="Stopping kaca"/>
+        <button class="wishlist-btn" aria-label="Tambah ke wishlist"><i class="fas fa-heart"></i></button>
+      </div>
+      <h4 class="product-name">Stopping</h4>
+      <p class="product-seller">CV ASREZA NUSANTARA JAYA – Kota Medan</p>
+      <p class="product-price">Rp 7.500</p>
+      <p class="product-dpp">*Termasuk Pajak DPP: Rp 6.756</p>
+      <div class="product-footer">
+        <span class="sold-badge">0 Terjual</span>
+        <button class="add-cart-btn" aria-label="Tambah ke keranjang"><i class="fas fa-plus"></i></button>
+      </div>
+    </article>
+
+    <!-- Product 6: Tenda -->
+    <article class="product-card" aria-label="Produk Tenda 2x2 M Putih">
+      <div class="product-img-wrap">
+        <img src="https://storage.googleapis.com/a1aa/image/fbd33a50-b2f0-4bb9-47ec-8d71eaa27b68.jpg" alt="Tenda lipat 2x2 meter warna putih"/>
+        <button class="wishlist-btn" aria-label="Tambah ke wishlist"><i class="fas fa-heart"></i></button>
+      </div>
+      <h4 class="product-name">Tenda (Uk. 2×2 M) Warna Putih</h4>
+      <p class="product-seller">PT SUKSES ABADI NUSANTARA – Jakarta Timur</p>
+      <p class="product-price">Rp 1.100.000</p>
+      <p class="product-dpp">*Termasuk Pajak DPP: Rp 990.990</p>
+      <div class="product-footer">
+        <span class="sold-badge">0 Terjual</span>
+        <button class="add-cart-btn" aria-label="Tambah ke keranjang"><i class="fas fa-plus"></i></button>
+      </div>
+    </article>
+
+    <!-- Product 7: Kabel Listrik -->
+    <article class="product-card" aria-label="Produk Kabel Listrik">
+      <div class="product-img-wrap">
+        <img src="https://storage.googleapis.com/a1aa/image/886c4859-2d55-4c04-4b74-7a50a94b3aee.jpg" alt="Kabel listrik putih"/>
+        <button class="wishlist-btn" aria-label="Tambah ke wishlist"><i class="fas fa-heart"></i></button>
+      </div>
+      <h4 class="product-name">Kabel Listrik</h4>
+      <p class="product-seller">—</p>
+      <p class="product-price" style="color:#9ca3af; font-size:11px;">Harga hubungi penjual</p>
+      <p class="product-dpp"></p>
+      <div class="product-footer">
+        <span class="sold-badge">0 Terjual</span>
+        <button class="add-cart-btn" aria-label="Tambah ke keranjang"><i class="fas fa-plus"></i></button>
+      </div>
+    </article>
+
+    <!-- Product 8: Spidol Refill -->
+    <article class="product-card" aria-label="Produk Spidol Refil Snowman">
+      <div class="product-img-wrap">
+        <img src="https://storage.googleapis.com/a1aa/image/fac714d8-b121-42c6-0e32-e5c6bf45a9f2.jpg" alt="Refill spidol whiteboard Snowman"/>
+        <button class="wishlist-btn" aria-label="Tambah ke wishlist"><i class="fas fa-heart"></i></button>
+      </div>
+      <h4 class="product-name">Spidol Refil White Board Snowman</h4>
+      <p class="product-seller">—</p>
+      <p class="product-price" style="color:#9ca3af; font-size:11px;">Harga hubungi penjual</p>
+      <p class="product-dpp"></p>
+      <div class="product-footer">
+        <span class="sold-badge">0 Terjual</span>
+        <button class="add-cart-btn" aria-label="Tambah ke keranjang"><i class="fas fa-plus"></i></button>
+      </div>
+    </article>
+
+    <!-- Product 9: PJU LED -->
+    <article class="product-card" aria-label="Produk PJU LED Pilot Light">
+      <div class="product-img-wrap">
+        <img src="https://storage.googleapis.com/a1aa/image/1df55a50-2a5f-4b29-4ec8-640a52ff5487.jpg" alt="Lampu LED PJU 100W"/>
+        <button class="wishlist-btn" aria-label="Tambah ke wishlist"><i class="fas fa-heart"></i></button>
+      </div>
+      <h4 class="product-name">PJU LED Pilot Light</h4>
+      <p class="product-seller">—</p>
+      <p class="product-price" style="color:#9ca3af; font-size:11px;">Harga hubungi penjual</p>
+      <p class="product-dpp"></p>
+      <div class="product-footer">
+        <span class="sold-badge">0 Terjual</span>
+        <button class="add-cart-btn" aria-label="Tambah ke keranjang"><i class="fas fa-plus"></i></button>
+      </div>
+    </article>
+
+    <!-- Product 10: Relay Omron -->
+    <article class="product-card" aria-label="Produk Relay Omron 12A 220V">
+      <div class="product-img-wrap">
+        <img src="https://storage.googleapis.com/a1aa/image/fbbb5988-3585-43bd-30cc-94fc0df8f30a.jpg" alt="Relay Omron 12A 220V"/>
+        <button class="wishlist-btn" aria-label="Tambah ke wishlist"><i class="fas fa-heart"></i></button>
+      </div>
+      <h4 class="product-name">Relay Omron 12 A 220 V</h4>
+      <p class="product-seller">—</p>
+      <p class="product-price" style="color:#9ca3af; font-size:11px;">Harga hubungi penjual</p>
+      <p class="product-dpp"></p>
+      <div class="product-footer">
+        <span class="sold-badge">0 Terjual</span>
+        <button class="add-cart-btn" aria-label="Tambah ke keranjang"><i class="fas fa-plus"></i></button>
+      </div>
+    </article>
+
+    <!-- Product 11: Bel Listrik -->
+    <article class="product-card" aria-label="Produk Bel Listrik">
+      <div class="product-img-wrap">
+        <img src="https://storage.googleapis.com/a1aa/image/4d2a999a-dca8-4312-8b7a-fa7dde2887e1.jpg" alt="Bel listrik kotak biru putih"/>
+        <button class="wishlist-btn" aria-label="Tambah ke wishlist"><i class="fas fa-heart"></i></button>
+      </div>
+      <h4 class="product-name">Bel Listrik</h4>
+      <p class="product-seller">—</p>
+      <p class="product-price" style="color:#9ca3af; font-size:11px;">Harga hubungi penjual</p>
+      <p class="product-dpp"></p>
+      <div class="product-footer">
+        <span class="sold-badge">0 Terjual</span>
+        <button class="add-cart-btn" aria-label="Tambah ke keranjang"><i class="fas fa-plus"></i></button>
+      </div>
+    </article>
+
+    <!-- Product 12: Lampu Pijar -->
+    <article class="product-card" aria-label="Produk Lampu Pijar">
+      <div class="product-img-wrap">
+        <img src="https://storage.googleapis.com/a1aa/image/d8f2f573-50c0-41ae-c619-5f2d252ddaa2.jpg" alt="Lampu pijar Philips 60W"/>
+        <button class="wishlist-btn" aria-label="Tambah ke wishlist"><i class="fas fa-heart"></i></button>
+      </div>
+      <h4 class="product-name">Lampu Pijar</h4>
+      <p class="product-seller">—</p>
+      <p class="product-price" style="color:#9ca3af; font-size:11px;">Harga hubungi penjual</p>
+      <p class="product-dpp"></p>
+      <div class="product-footer">
+        <span class="sold-badge">0 Terjual</span>
+        <button class="add-cart-btn" aria-label="Tambah ke keranjang"><i class="fas fa-plus"></i></button>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- Info Bar -->
+<div class="info-bar">
+  <div class="info-item">
+    <i class="fas fa-shield-alt"></i>
+    <div>
+      <strong>Pembayaran Aman</strong>
+      <span>Transaksi terlindungi &amp; terverifikasi</span>
+    </div>
+  </div>
+  <div class="info-item">
+    <i class="fas fa-truck"></i>
+    <div>
+      <strong>Pengiriman Cepat</strong>
+      <span>Ke seluruh wilayah Indonesia</span>
+    </div>
+  </div>
+  <div class="info-item">
+    <i class="fas fa-headset"></i>
+    <div>
+      <strong>Dukungan 24/7</strong>
+      <span>Siap membantu kapan saja</span>
+    </div>
+  </div>
+  <div class="info-item">
+    <i class="fas fa-undo-alt"></i>
+    <div>
+      <strong>Pengembalian Mudah</strong>
+      <span>Garansi uang kembali 7 hari</span>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p style="margin:0 0 6px;">© 2024 <strong>KARBIN PAY – Toko Khairul Anwar Nasution</strong>. Semua Hak Dilindungi.</p>
+  <p style="margin:0;">
+    <a href="#">Syarat & Ketentuan</a> &nbsp;·&nbsp;
+    <a href="#">Kebijakan Privasi</a> &nbsp;·&nbsp;
+    <a href="#">Hubungi Kami</a>
+  </p>
+</footer>
+
+<!-- ══════════════ PRODUCT DETAIL PAGE OVERLAY ══════════════ -->
+<div id="product-page" role="dialog" aria-modal="true" aria-label="Detail Produk">
+
+  <!-- sticky top bar -->
+  <div class="detail-topbar">
+    <button class="back-btn" id="back-btn" aria-label="Kembali">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+    <span class="detail-topbar-title" id="detail-topbar-title">Detail Produk</span>
+    <button class="detail-share-btn" aria-label="Bagikan">
+      <i class="fas fa-share-alt"></i>
+    </button>
+  </div>
+
+  <!-- scrollable body -->
+  <div class="detail-body">
+
+    <!-- Image gallery -->
+    <div class="detail-gallery">
+      <div class="gallery-main">
+        <img id="detail-img" src="" alt=""/>
+      </div>
+      <span class="gallery-badge" id="detail-badge">Baru</span>
+      <button class="gallery-wishlist" id="detail-wishlist" aria-label="Tambah ke wishlist">
+        <i class="fas fa-heart"></i>
+      </button>
+    </div>
+
+    <!-- Price & name -->
+    <div class="detail-info-card">
+      <h1 class="detail-product-name" id="detail-name">—</h1>
+      <div class="detail-price-row">
+        <span class="detail-price" id="detail-price">—</span>
+        <span class="detail-dpp" id="detail-dpp"></span>
+      </div>
+      <div class="detail-meta">
+        <span class="detail-meta-item"><i class="fas fa-star"></i> 5.0 (0 ulasan)</span>
+        <span class="detail-meta-item"><i class="fas fa-box"></i> Stok: <strong id="detail-stock">Tersedia</strong></span>
+        <span class="detail-meta-item"><i class="fas fa-tag"></i> <span id="detail-sold">0 Terjual</span></span>
+      </div>
+    </div>
+
+    <!-- Seller -->
+    <div class="detail-seller-card">
+      <div class="seller-info">
+        <div class="seller-avatar" id="detail-seller-avatar">K</div>
+        <div>
+          <div class="seller-name" id="detail-seller-name">—</div>
+          <div class="seller-loc"><i class="fas fa-map-marker-alt"></i> <span id="detail-seller-loc">—</span></div>
+        </div>
+      </div>
+      <button class="visit-store-btn"><i class="fas fa-store" style="margin-right:5px;"></i>Kunjungi Toko</button>
+    </div>
+
+    <!-- Description -->
+    <div class="detail-desc-card">
+      <h2 class="detail-desc-title">Deskripsi Produk</h2>
+      <p class="detail-desc-text" id="detail-desc">—</p>
+    </div>
+
+    <!-- Spec table -->
+    <div class="detail-desc-card">
+      <h2 class="detail-desc-title">Spesifikasi</h2>
+      <table class="spec-table" id="detail-spec-table"></table>
+    </div>
+
+  </div><!-- /detail-body -->
+
+  <!-- sticky buy bar -->
+  <div class="detail-buy-bar">
+    <div class="qty-control">
+      <button class="qty-btn" id="qty-minus">−</button>
+      <input class="qty-value" id="qty-value" type="text" value="1" readonly/>
+      <button class="qty-btn" id="qty-plus">+</button>
+    </div>
+    <button class="btn-add-to-cart" id="detail-add-cart">
+      <i class="fas fa-shopping-cart"></i> Keranjang
+    </button>
+    <button class="btn-buy-now" id="detail-buy-now">
+      Beli Sekarang
+    </button>
+  </div>
+
+</div><!-- /#product-page -->
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- ══════════════ JAVASCRIPT ══════════════ -->
+<script>
+  // ─── Product data ───────────────────────────────────────────
+  const PRODUCTS = [
+    {
+      id: 1,
+      name: 'Sekrup',
+      img: 'https://storage.googleapis.com/a1aa/image/c522844b-3b42-4640-62b7-c97db6ba52a9.jpg',
+      price: 'Rp 46.400',
+      dpp: '*Termasuk Pajak DPP: Rp 41.801',
+      seller: 'CV ASREZA NUSANTARA JAYA',
+      location: 'Kota Medan',
+      sold: '0 Terjual',
+      desc: 'Sekrup baja berkualitas tinggi cocok untuk berbagai kebutuhan konstruksi dan perbaikan ringan. Tahan karat dan tersedia dalam berbagai ukuran.',
+      specs: [['Material','Baja Karbon'],['Finishing','Hitam / Galvanis'],['Ukuran','Berbagai ukuran'],['Berat','±50 gram/pcs'],['Pajak','PPN 11%']]
+    },
+    {
+      id: 2,
+      name: 'Rel MCB',
+      img: 'https://storage.googleapis.com/a1aa/image/eb3c41e0-2449-47a0-a447-e65d7770d52e.jpg',
+      price: 'Rp 58.000',
+      dpp: '*Termasuk Pajak DPP: Rp 52.252',
+      seller: 'CV ASREZA NUSANTARA JAYA',
+      location: 'Kota Medan',
+      sold: '0 Terjual',
+      desc: 'Rel MCB (Din Rail) standar industri untuk pemasangan MCB, kontaktor, dan komponen panel listrik lainnya. Material baja tebal tahan beban.',
+      specs: [['Tipe','Din Rail 35mm'],['Material','Baja Galvanis'],['Panjang','1 meter'],['Lebar','35mm'],['Pajak','PPN 11%']]
+    },
+    {
+      id: 3,
+      name: 'Kertas HVS 80 Gram',
+      img: 'https://storage.googleapis.com/a1aa/image/5f2ef62a-bc21-46f0-2ad7-67202b56207d.jpg',
+      price: 'Rp 65.000',
+      dpp: '*Termasuk Pajak DPP: Rp 58.558',
+      seller: 'PT SUKSES ABADI NUSANTARA',
+      location: 'Kota Jakarta Timur',
+      sold: '0 Terjual',
+      desc: 'Kertas HVS Sidu 80 gram ukuran A4, cocok untuk keperluan percetakan, fotokopi, dan administrasi kantor. 500 lembar per rim.',
+      specs: [['Merek','Sidu'],['Gramasi','80 gram'],['Ukuran','A4 (210×297mm)'],['Isi','500 lembar/rim'],['Pajak','PPN 11%']]
+    },
+    {
+      id: 4,
+      name: 'Lemari Arsip',
+      img: 'https://storage.googleapis.com/a1aa/image/0cb6c90e-bb23-467a-822b-bbc84f2a809a.jpg',
+      price: 'Rp 2.760.000',
+      dpp: '*Termasuk Pajak DPP: Rp 2.486.486',
+      seller: 'CV AMANAH SEJAHTERA BERSAMA',
+      location: 'Kota Pontianak',
+      sold: '0 Terjual',
+      desc: 'Lemari arsip besi 4 susun dengan kunci pengaman double, cocok untuk penyimpanan dokumen penting kantor. Cat powder coating anti karat.',
+      specs: [['Material','Plat Besi'],['Finishing','Powder Coating'],['Pintu','2 Pintu, 4 Rak'],['Dimensi','90×45×180 cm'],['Kunci','Double Lock']]
+    },
+    {
+      id: 5,
+      name: 'Stopping',
+      img: 'https://storage.googleapis.com/a1aa/image/91cd96be-2d69-46b0-7393-fd8570016266.jpg',
+      price: 'Rp 7.500',
+      dpp: '*Termasuk Pajak DPP: Rp 6.756',
+      seller: 'CV ASREZA NUSANTARA JAYA',
+      location: 'Kota Medan',
+      sold: '0 Terjual',
+      desc: 'Stopping / mur baut pengunci kabel instalasi listrik untuk panel dan peralatan elektronik.',
+      specs: [['Material','Kaca / Plastik'],['Ukuran','Standar'],['Kegunaan','Pengunci kabel'],['Pajak','PPN 11%']]
+    },
+    {
+      id: 6,
+      name: 'Tenda (Uk. 2×2 M) Warna Putih',
+      img: 'https://storage.googleapis.com/a1aa/image/fbd33a50-b2f0-4bb9-47ec-8d71eaa27b68.jpg',
+      price: 'Rp 1.100.000',
+      dpp: '*Termasuk Pajak DPP: Rp 990.990',
+      seller: 'PT SUKSES ABADI NUSANTARA',
+      location: 'Kota Jakarta Timur',
+      sold: '0 Terjual',
+      desc: 'Tenda lipat portable ukuran 2×2 meter warna putih bersih, rangka aluminium kuat dan ringan, cocok untuk acara outdoor, pameran, dan bazar.',
+      specs: [['Ukuran','2 × 2 meter'],['Warna','Putih'],['Rangka','Aluminium'],['Atap','Polyester Waterproof'],['Berat','±6 kg']]
+    },
+    {
+      id: 7,
+      name: 'Kabel Listrik',
+      img: 'https://storage.googleapis.com/a1aa/image/886c4859-2d55-4c04-4b74-7a50a94b3aee.jpg',
+      price: null,
+      dpp: '',
+      seller: '—',
+      location: '—',
+      sold: '0 Terjual',
+      desc: 'Kabel listrik standar SNI untuk instalasi rumah dan gedung. Hubungi penjual untuk informasi harga dan spesifikasi lengkap.',
+      specs: [['Tipe','NYA / NYM / NYY'],['Standar','SNI'],['Tersedia','Berbagai ukuran']]
+    },
+    {
+      id: 8,
+      name: 'Spidol Refil White Board Snowman',
+      img: 'https://storage.googleapis.com/a1aa/image/fac714d8-b121-42c6-0e32-e5c6bf45a9f2.jpg',
+      price: null,
+      dpp: '',
+      seller: '—',
+      location: '—',
+      sold: '0 Terjual',
+      desc: 'Refill tinta spidol whiteboard Snowman, cocok untuk semua merek spidol whiteboard. Tinta mudah dihapus dan cepat kering.',
+      specs: [['Merek','Snowman'],['Tipe','Refill Tinta'],['Warna','Hitam, Merah, Biru'],['Isi','Per botol / set']]
+    },
+    {
+      id: 9,
+      name: 'PJU LED Pilot Light',
+      img: 'https://storage.googleapis.com/a1aa/image/1df55a50-2a5f-4b29-4ec8-640a52ff5487.jpg',
+      price: null,
+      dpp: '',
+      seller: '—',
+      location: '—',
+      sold: '0 Terjual',
+      desc: 'Lampu Penerangan Jalan Umum (PJU) LED tipe Pilot Light bertenaga tinggi, efisiensi energi tinggi dan tahan lama untuk kebutuhan penerangan luar ruangan.',
+      specs: [['Tipe','LED Street Light'],['Daya','100 Watt'],['Tegangan','220V AC'],['IP Rating','IP65'],['Umur','50.000 jam']]
+    },
+    {
+      id: 10,
+      name: 'Relay Omron 12 A 220 V',
+      img: 'https://storage.googleapis.com/a1aa/image/fbbb5988-3585-43bd-30cc-94fc0df8f30a.jpg',
+      price: null,
+      dpp: '',
+      seller: '—',
+      location: '—',
+      sold: '0 Terjual',
+      desc: 'Relay elektromagnetik Omron 12A 220V untuk kebutuhan otomasi dan kontrol panel listrik industri.',
+      specs: [['Merek','Omron'],['Arus','12 Ampere'],['Tegangan Coil','220V AC'],['Kontak','SPDT / DPDT'],['Mounting','DIN Rail']]
+    },
+    {
+      id: 11,
+      name: 'Bel Listrik',
+      img: 'https://storage.googleapis.com/a1aa/image/4d2a999a-dca8-4312-8b7a-fa7dde2887e1.jpg',
+      price: null,
+      dpp: '',
+      seller: '—',
+      location: '—',
+      sold: '0 Terjual',
+      desc: 'Bel listrik standar untuk rumah, sekolah, dan perkantoran. Suara nyaring dan instalasi mudah.',
+      specs: [['Tegangan','220V AC'],['Daya','8 Watt'],['Suara','Dering / Bel'],['Ukuran','Standar']]
+    },
+    {
+      id: 12,
+      name: 'Lampu Pijar',
+      img: 'https://storage.googleapis.com/a1aa/image/d8f2f573-50c0-41ae-c619-5f2d252ddaa2.jpg',
+      price: null,
+      dpp: '',
+      seller: '—',
+      location: '—',
+      sold: '0 Terjual',
+      desc: 'Lampu pijar Philips 60W dengan cahaya kuning hangat cocok untuk penerangan rumah. Daya tahan tinggi dan cahaya merata.',
+      specs: [['Merek','Philips'],['Daya','60 Watt'],['Tegangan','220V'],['Warna Cahaya','Warm White'],['Fitting','E27']]
+    }
+  ];
+
+  // ─── State ───────────────────────────────────────────────────
+  let cartCount = 0;
+  let currentProduct = null;
+  let currentQty = 1;
+  let wishlistedIds = new Set();
+
+  // ─── Utility: show toast ─────────────────────────────────────
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  // ─── Open product detail page ────────────────────────────────
+  function openProduct(productId) {
+    const p = PRODUCTS.find(x => x.id === productId);
+    if (!p) return;
+    currentProduct = p;
+    currentQty = 1;
+
+    // Fill header
+    document.getElementById('detail-topbar-title').textContent = p.name;
+
+    // Fill image
+    document.getElementById('detail-img').src = p.img;
+    document.getElementById('detail-img').alt = p.name;
+
+    // Fill badge
+    const badge = document.getElementById('detail-badge');
+    badge.textContent = p.sold === '0 Terjual' ? 'Baru' : 'Terlaris';
+
+    // Wishlist state
+    const wBtn = document.getElementById('detail-wishlist');
+    wBtn.querySelector('i').style.color = wishlistedIds.has(p.id) ? '#ef4444' : '#d1d5db';
+
+    // Fill name & price
+    document.getElementById('detail-name').textContent = p.name;
+    const priceEl = document.getElementById('detail-price');
+    if (p.price) {
+      priceEl.textContent = p.price;
+      priceEl.style.color = 'var(--orange)';
+    } else {
+      priceEl.textContent = 'Hubungi Penjual';
+      priceEl.style.color = '#9ca3af';
+    }
+    document.getElementById('detail-dpp').textContent = p.dpp;
+    document.getElementById('detail-sold').textContent = p.sold;
+
+    // Seller
+    const sellerFull = p.seller;
+    const initials = sellerFull.split(' ').slice(0,2).map(w => w[0] || '').join('').toUpperCase() || 'T';
+    document.getElementById('detail-seller-avatar').textContent = initials.slice(0,2);
+    document.getElementById('detail-seller-name').textContent = sellerFull;
+    document.getElementById('detail-seller-loc').textContent = p.location;
+
+    // Description
+    document.getElementById('detail-desc').textContent = p.desc;
+
+    // Spec table
+    const table = document.getElementById('detail-spec-table');
+    table.innerHTML = p.specs.map(([k, v]) =>
+      `<tr><td>${k}</td><td>${v}</td></tr>`
+    ).join('');
+
+    // Qty
+    document.getElementById('qty-value').value = 1;
+    currentQty = 1;
+
+    // Show page
+    const page = document.getElementById('product-page');
+    page.classList.add('active');
+    page.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  }
+
+  // ─── Close product detail page ───────────────────────────────
+  function closeProduct() {
+    document.getElementById('product-page').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // ─── Attach click on product cards ──────────────────────────
+  document.querySelectorAll('.product-card').forEach((card, idx) => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', function(e) {
+      // Don't open page if wishlist or add-cart button was clicked
+      if (e.target.closest('.wishlist-btn') || e.target.closest('.add-cart-btn')) return;
+      openProduct(idx + 1);
+    });
+  });
+
+  // ─── Back button ─────────────────────────────────────────────
+  document.getElementById('back-btn').addEventListener('click', closeProduct);
+
+  // ─── ESC to close ────────────────────────────────────────────
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeProduct();
+  });
+
+  // ─── Detail wishlist toggle ──────────────────────────────────
+  document.getElementById('detail-wishlist').addEventListener('click', function() {
+    if (!currentProduct) return;
+    const icon = this.querySelector('i');
+    if (wishlistedIds.has(currentProduct.id)) {
+      wishlistedIds.delete(currentProduct.id);
+      icon.style.color = '#d1d5db';
+      showToast('Dihapus dari wishlist');
+    } else {
+      wishlistedIds.add(currentProduct.id);
+      icon.style.color = '#ef4444';
+      showToast('❤️ Ditambahkan ke wishlist');
+    }
+  });
+
+  // ─── Qty controls ────────────────────────────────────────────
+  document.getElementById('qty-minus').addEventListener('click', () => {
+    if (currentQty > 1) {
+      currentQty--;
+      document.getElementById('qty-value').value = currentQty;
+    }
+  });
+  document.getElementById('qty-plus').addEventListener('click', () => {
+    currentQty++;
+    document.getElementById('qty-value').value = currentQty;
+  });
+
+  // ─── Add to cart (from detail page) ─────────────────────────
+  document.getElementById('detail-add-cart').addEventListener('click', function() {
+    cartCount += currentQty;
+    document.querySelector('.cart-badge').textContent = cartCount;
+    const orig = this.innerHTML;
+    this.innerHTML = '<i class="fas fa-check"></i> Ditambahkan!';
+    this.style.background = '#10b981';
+    showToast(`🛒 ${currentProduct.name} (×${currentQty}) masuk keranjang`);
+    setTimeout(() => {
+      this.innerHTML = orig;
+      this.style.background = '';
+    }, 1400);
+  });
+
+  // ─── Buy now ─────────────────────────────────────────────────
+  document.getElementById('detail-buy-now').addEventListener('click', () => {
+    showToast('⚡ Silakan masuk / daftar untuk melanjutkan');
+  });
+
+  // ─── Card wishlist toggle (home grid) ────────────────────────
+  document.querySelectorAll('.wishlist-btn').forEach((btn, idx) => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const pid = idx + 1;
+      const icon = this.querySelector('i');
+      if (wishlistedIds.has(pid)) {
+        wishlistedIds.delete(pid);
+        icon.style.color = '#d1d5db';
+      } else {
+        wishlistedIds.add(pid);
+        icon.style.color = '#ef4444';
+        showToast('❤️ Ditambahkan ke wishlist');
+      }
+    });
+  });
+
+  // ─── Card add-to-cart (home grid) ────────────────────────────
+  document.querySelectorAll('.add-cart-btn').forEach((btn, idx) => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      cartCount++;
+      document.querySelector('.cart-badge').textContent = cartCount;
+      this.innerHTML = '<i class="fas fa-check"></i>';
+      this.style.background = '#10b981';
+      showToast(`🛒 ${PRODUCTS[idx].name} masuk keranjang`);
+      setTimeout(() => {
+        this.innerHTML = '<i class="fas fa-plus"></i>';
+        this.style.background = '';
+      }, 1000);
+    });
+  });
+</script>
+</body>
+</html>
